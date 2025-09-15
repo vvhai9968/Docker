@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  sql-server:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: SqlServer
+    hostname: sqlServer
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=06102003-H@i
+      - MSSQL_PID=Evaluation
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql-data:/data/mssql/db
+
+  postgres-sql:
+    image: postgres
+    container_name: PostgresSql
+    hostname: postgres
+    environment:
+      - POSTGRES_PASSWORD=admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/data/pgsql/db
+      
+
+volumes:
+  sql-data:
+  pg-data:
